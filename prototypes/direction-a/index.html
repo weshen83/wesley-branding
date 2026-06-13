@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="zurich-black" data-components="classic" data-font="classic-swiss">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direction A — Swiss Modernist | SFTA Rebranding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   DIRECTION A — SWISS MODERNIST (International Typographic Style)
+
+   TWO RADICALLY DIFFERENT COMPONENT MODES:
+   MODE A (Classic):     Light, airy, text-buttons, grid-only, 120px gaps.
+                         Content sits directly on the grid. No containers.
+   MODE B (Constructivist): Dark, dense, filled buttons, thick borders,
+                         monumental type, diagonals, geometric shapes visible.
+                         These feel like DIFFERENT PAGES.
+
+   CONSTITUTION RULES (both modes):
+   - One typeface family (Inter). No centered text. No shadows. No gradients.
+   - No border-radius > 2px. Photography/geometry, not illustration.
+   - Typography drives all hierarchy.
+   ================================================================ */
+
+/* ----- RESET ----- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--mode-bg);color:var(--mode-text);line-height:1.6;overflow-x:hidden}
+
+/* ----- COLOR PALETTES ----- */
+:root,[data-palette="zurich-black"]{--bg:#fafaf8;--text:#111;--text-secondary:#555;--text-muted:#999;--accent:#e63946;--border:#e0e0dc;--photo-overlay:rgba(17,17,17,.85);--invert:#fff;--dark:#111;--accent-glow:rgba(230,57,70,.4)}
+[data-palette="basel-blue"]{--bg:#f7f8fa;--text:#0f172a;--text-secondary:#475569;--text-muted:#94a3b8;--accent:#2563eb;--border:#dde2ea;--photo-overlay:rgba(15,23,42,.87);--invert:#fff;--dark:#0f172a;--accent-glow:rgba(37,99,235,.4)}
+[data-palette="bern-stone"]{--bg:#f5f4f0;--text:#1c1916;--text-secondary:#5c564f;--text-muted:#999088;--accent:#b85c38;--border:#d8d4cc;--photo-overlay:rgba(28,25,22,.87);--invert:#fff;--dark:#1c1916;--accent-glow:rgba(184,92,56,.4)}
+[data-palette="geneva-green"]{--bg:#f8faf8;--text:#111c16;--text-secondary:#3d5548;--text-muted:#889e8f;--accent:#2d6a4f;--border:#d4e0d8;--photo-overlay:rgba(17,28,22,.87);--invert:#fff;--dark:#111c16;--accent-glow:rgba(45,106,79,.4)}
+[data-palette="lugano-graphite"]{--bg:#f6f6f4;--text:#1a1a1a;--text-secondary:#555;--text-muted:#999;--accent:#6366f1;--border:#dedede;--photo-overlay:rgba(26,26,26,.87);--invert:#fff;--dark:#1a1a1a;--accent-glow:rgba(99,102,241,.4)}
+
+/* ----- FONT PAIRINGS ----- */
+:root,[data-font="classic-swiss"]{--fw-headline:700;--fw-body:400;--ls-headline:-.03em;--lh-headline:1.0;--fw-section:700;--fw-label:500;--fs-hero:clamp(44px,6vw,80px);--lh-body:1.6}
+[data-font="light-architecture"]{--fw-headline:300;--fw-body:400;--ls-headline:-.01em;--lh-headline:1.08;--fw-section:400;--fw-label:400;--fs-hero:clamp(48px,6.5vw,88px);--lh-body:1.7}
+[data-font="bold-journal"]{--fw-headline:900;--fw-body:500;--ls-headline:-.04em;--lh-headline:0.94;--fw-section:800;--fw-label:600;--fs-hero:clamp(40px,5.5vw,72px);--lh-body:1.5}
+[data-font="technical-report"]{--fw-headline:600;--fw-body:400;--ls-headline:.01em;--lh-headline:1.12;--fw-section:600;--fw-label:500;--fs-hero:clamp(36px,5vw,60px);--lh-body:1.7}
+[data-font="poster-mode"]{--fw-headline:900;--fw-body:300;--ls-headline:-.05em;--lh-headline:0.90;--fw-section:900;--fw-label:500;--fs-hero:clamp(50px,7vw,96px);--lh-body:1.65}
+
+/* ================================================================
+   MODE A: CLASSIC SWISS MODERNIST
+   Light bg · text buttons · grid-only layout · 120px gaps · airy
+   ================================================================ */
+:root,[data-components="classic"]{
+  --section-gap:120px;
+  --mode-bg:var(--bg);
+  --mode-text:var(--text);
+  --mode-text-secondary:var(--text-secondary);
+  --mode-text-muted:var(--text-muted);
+  --mode-border:var(--border);
+  --mode-invert:var(--invert);
+  --nav-bg:var(--bg);
+  --nav-fg:var(--text);
+  --nav-border:var(--border);
+  --btn-primary-bg:transparent;
+  --btn-primary-fg:var(--text);
+  --btn-primary-border:1px solid var(--text);
+  --btn-primary-hover-bg:transparent;
+  --btn-primary-hover-fg:var(--text);
+  --btn-primary-hover-border:3px solid var(--text);
+  --btn-secondary-fg:var(--text-secondary);
+  --btn-accent-bg:transparent;
+  --btn-accent-fg:var(--accent);
+  --btn-accent-border:1px solid var(--accent);
+  --container-border:none;
+  --container-bg:transparent;
+  --container-pad:0;
+  --rule-thick:0px;
+  --rule-accent:0px;
+  --geo-opacity:0;
+  --diagonal-opacity:0;
+  --photo-mode:grayscale(100%) contrast(1.1);
+  --photo-duotone:0;
+  --footer-bg:var(--bg);
+  --footer-fg:var(--text);
+  --footer-border:var(--border);
+  --config-bg:var(--bg);
+  --type-scale-mult:1;
+  --hero-photo-bg:#777;
+}
+
+/* ================================================================
+   MODE B: CONSTRUCTIVIST EDGE
+   DARK BG · filled buttons · thick borders everywhere · monumental type
+   geometric shapes visible · diagonals · tight 64px gaps · posterized
+   ================================================================ */
+[data-components="constructivist"]{
+  --section-gap:64px;
+  --mode-bg:var(--dark);
+  --mode-text:var(--invert);
+  --mode-text-secondary:rgba(255,255,255,.55);
+  --mode-text-muted:rgba(255,255,255,.35);
+  --mode-border:rgba(255,255,255,.15);
+  --mode-invert:var(--dark);
+  --nav-bg:var(--dark);
+  --nav-fg:var(--invert);
+  --nav-border:rgba(255,255,255,.2);
+  --btn-primary-bg:var(--invert);
+  --btn-primary-fg:var(--dark);
+  --btn-primary-border:3px solid var(--invert);
+  --btn-primary-hover-bg:var(--accent);
+  --btn-primary-hover-fg:#fff;
+  --btn-primary-hover-border:3px solid var(--accent);
+  --btn-secondary-fg:var(--invert);
+  --btn-accent-bg:var(--accent);
+  --btn-accent-fg:#fff;
+  --btn-accent-border:3px solid var(--accent);
+  --container-border:3px solid rgba(255,255,255,.2);
+  --container-bg:transparent;
+  --container-pad:28px;
+  --rule-thick:3px;
+  --rule-accent:3px;
+  --geo-opacity:1;
+  --diagonal-opacity:.04;
+  --photo-mode:grayscale(100%) contrast(1.8) brightness(.7);
+  --photo-duotone:1;
+  --footer-bg:var(--dark);
+  --footer-fg:var(--invert);
+  --footer-border:rgba(255,255,255,.15);
+  --config-bg:#1a1a1a;
+  --type-scale-mult:1.25;
+}
+
+/* ----- GLOBAL ELEMENTS ----- */
+body{background:var(--mode-bg);color:var(--mode-text);transition:background .4s ease,color .4s ease}
+
+/* ----- GRID (4-col asymmetric) ----- */
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:0 32px;max-width:1320px;margin:0 auto;padding:0 40px}
+.col-1{grid-column:1}.col-1-2{grid-column:1/3}.col-1-3{grid-column:1/4}.col-2-3{grid-column:2/4}.col-2-4{grid-column:2/5}.col-3-4{grid-column:3/5}.col-4{grid-column:4}.col-full{grid-column:1/-1}
+
+/* ----- NAVIGATION ----- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;height:60px;display:flex;align-items:center;background:var(--nav-bg);border-bottom:1px solid var(--nav-border);padding:0 40px;transition:transform .4s ease,background .4s ease}
+.nav.hidden{transform:translateY(-100%)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--nav-fg);font-weight:600;font-size:13px;letter-spacing:.01em;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--nav-fg);opacity:.6;font-size:12px;font-weight:500;letter-spacing:.02em;transition:opacity .15s}
+.nav-links a:hover{opacity:1}
+.nav-links .nav-join{opacity:1;font-weight:600}
+
+/* ----- HERO ----- */
+.hero{padding:160px 0 var(--section-gap);background:var(--mode-bg);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:10%;right:5%;width:40vw;height:40vw;background:var(--accent);opacity:calc(var(--diagonal-opacity) * 1);pointer-events:none;transform:rotate(-15deg)}
+.hero-content{grid-column:1/4;position:relative;z-index:1}
+.hero-label{font-size:10px;font-weight:var(--fw-label);text-transform:uppercase;letter-spacing:.12em;color:var(--mode-text-muted);margin-bottom:20px}
+.hero-title{font-size:calc(var(--fs-hero) * var(--type-scale-mult));font-weight:var(--fw-headline);letter-spacing:var(--ls-headline);line-height:var(--lh-headline);color:var(--mode-text);margin-bottom:20px;text-align:left}
+.hero-desc{font-size:15px;color:var(--mode-text-secondary);line-height:var(--lh-body);max-width:380px;margin-bottom:32px;font-weight:var(--fw-body)}
+.hero-actions{display:flex;gap:24px;align-items:center}
+.hero-photo-col{grid-column:4;display:flex;align-items:flex-start;justify-content:flex-end;position:relative}
+.hero-photo{width:120%;height:420px;overflow:hidden;margin-right:-40px;position:relative;background:var(--photo-bg, #666)}
+.hero-photo-solid{width:100%;height:100%;filter:var(--photo-mode);background:#555;position:relative}
+.hero-photo-solid::after{content:'';position:absolute;inset:0;background:var(--accent);opacity:calc(var(--photo-duotone) * .35);mix-blend-mode:multiply}
+.hero-geo{position:absolute;right:20px;bottom:-60px;pointer-events:none;opacity:var(--geo-opacity)}
+.hero-geo rect{fill:none;stroke:var(--invert);stroke-width:var(--rule-thick)}
+.hero-geo2{position:absolute;left:-30px;top:40px;pointer-events:none;opacity:var(--geo-opacity)}
+.hero-geo2 rect{fill:var(--accent)}
+[data-components="constructivist"] .hero{border-bottom:var(--rule-thick) solid rgba(255,255,255,.2)}
+
+/* ----- BUTTONS ----- */
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s ease;min-height:44px;letter-spacing:.01em}
+/* Mode A: text + underline */
+[data-components="classic"] .btn{padding:0;border:none;background:none;border-radius:0}
+[data-components="classic"] .btn-primary{color:var(--text);border-bottom:1px solid var(--text)}[data-components="classic"] .btn-primary:hover{border-bottom-width:3px}
+[data-components="classic"] .btn-secondary{color:var(--text-secondary)}[data-components="classic"] .btn-secondary::after{content:' →';transition:transform .15s ease}[data-components="classic"] .btn-secondary:hover{color:var(--text)}[data-components="classic"] .btn-secondary:hover::after{transform:translateX(3px)}
+[data-components="classic"] .btn-accent{color:var(--accent);border-bottom:1px solid var(--accent)}[data-components="classic"] .btn-accent:hover{border-bottom-width:3px}
+/* Mode B: filled black/white rectangles */
+[data-components="constructivist"] .btn{padding:13px 26px;border:var(--btn-accent-border,3px solid var(--invert));border-radius:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+[data-components="constructivist"] .btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-fg);border:var(--btn-primary-border)}[data-components="constructivist"] .btn-primary:hover{background:var(--btn-primary-hover-bg);color:var(--btn-primary-hover-fg);border:var(--btn-primary-hover-border)}
+[data-components="constructivist"] .btn-secondary{background:transparent;color:var(--invert);border:3px solid rgba(255,255,255,.3)}[data-components="constructivist"] .btn-secondary:hover{border-color:var(--invert)}
+[data-components="constructivist"] .btn-accent{background:var(--btn-accent-bg);color:var(--btn-accent-fg);border:var(--btn-accent-border)}[data-components="constructivist"] .btn-accent:hover{background:var(--invert);color:var(--dark);border-color:var(--invert)}
+
+/* ----- SECTION HEADERS ----- */
+.section-label{font-size:10px;font-weight:var(--fw-label);text-transform:uppercase;letter-spacing:.12em;color:var(--mode-text-muted);margin-bottom:16px}
+.section-title{font-size:calc(clamp(28px,4vw,48px) * var(--type-scale-mult));font-weight:var(--fw-section);letter-spacing:-.02em;line-height:1.1;color:var(--mode-text);text-align:left;margin-bottom:16px}
+.section-subtitle{font-size:15px;color:var(--mode-text-secondary);max-width:420px;line-height:var(--lh-body)}
+
+/* ----- VALUE PROPS ----- */
+.value-props{padding-bottom:var(--section-gap)}
+.vp-item{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:0 32px;padding:36px var(--container-pad);border-bottom:1px solid var(--mode-border);align-items:baseline;border-left:var(--container-border);border-right:var(--container-border);background:var(--container-bg)}
+.vp-item:first-child{border-top:1px solid var(--mode-border);border-top:var(--container-border)}
+[data-components="constructivist"] .vp-item{border-bottom:var(--container-border);margin-bottom:-3px}
+[data-components="constructivist"] .vp-item:first-child{border-top:var(--container-border)}
+.vp-num{grid-column:1;font-size:12px;font-weight:600;color:var(--mode-text-muted);letter-spacing:.04em}
+.vp-head{grid-column:2;font-size:calc(20px * var(--type-scale-mult));font-weight:700;color:var(--mode-text);letter-spacing:-.01em;line-height:1.2}
+.vp-body{grid-column:3/5;font-size:14px;color:var(--mode-text-secondary);line-height:var(--lh-body);font-weight:var(--fw-body)}
+
+/* ----- ECOSYSTEM ----- */
+.ecosystem{padding-bottom:var(--section-gap)}
+.eco-header-row{border-bottom:1px solid var(--mode-text);padding-bottom:16px;margin-bottom:0}
+[data-components="constructivist"] .eco-header-row{border-bottom:var(--rule-thick) solid var(--invert)}
+.eco-row{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:0 32px;padding:20px var(--container-pad);border-bottom:1px solid var(--mode-border);align-items:center;border-left:var(--container-border);border-right:var(--container-border);background:var(--container-bg)}
+[data-components="constructivist"] .eco-row{border-bottom:var(--container-border);margin-bottom:-3px}
+.eco-name{grid-column:1;font-size:14px;font-weight:600;color:var(--mode-text)}
+.eco-count{grid-column:2;font-size:calc(36px * var(--type-scale-mult));font-weight:700;color:var(--mode-text);letter-spacing:-.03em;line-height:1}
+[data-components="constructivist"] .eco-count{font-size:calc(52px * var(--type-scale-mult))}
+.eco-desc{grid-column:3/5;font-size:13px;color:var(--mode-text-secondary)}
+
+/* ----- EVENTS ----- */
+.events{padding-bottom:var(--section-gap)}
+.event-item{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:0 32px;padding:28px var(--container-pad);border-bottom:1px solid var(--mode-border);align-items:baseline;border-left:var(--container-border);border-right:var(--container-border);background:var(--container-bg)}
+[data-components="constructivist"] .event-item{border-bottom:var(--container-border);margin-bottom:-3px}
+.event-date{grid-column:1;font-size:12px;font-weight:500;color:var(--mode-text-muted);letter-spacing:.04em;text-transform:uppercase}
+.event-name{grid-column:2/4;font-size:calc(18px * var(--type-scale-mult));font-weight:600;color:var(--mode-text);letter-spacing:-.01em;line-height:1.3}
+.event-meta{grid-column:4;font-size:12px;color:var(--mode-text-muted);font-weight:var(--fw-body)}
+
+/* ----- ARTICLES ----- */
+.articles{padding-bottom:var(--section-gap)}
+.article-item{margin-bottom:48px;position:relative;display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:0 32px}
+.article-img{grid-column:1/-1;height:360px;overflow:hidden;position:relative;background:#555}
+.article-img-solid{width:100%;height:100%;filter:var(--photo-mode);background:#555;position:relative}
+.article-img-solid::after{content:'';position:absolute;inset:0;background:var(--accent);opacity:calc(var(--photo-duotone) * .3);mix-blend-mode:multiply}
+.article-img-gradient{position:absolute;inset:0;background:linear-gradient(to top,var(--photo-overlay) 0%,transparent 55%);z-index:1}
+[data-components="constructivist"] .article-img-gradient{background:linear-gradient(to top,var(--dark) 0%,transparent 40%)}
+.article-overlay{grid-column:1/4;margin-top:-120px;position:relative;z-index:2}
+.article-tag{font-size:10px;font-weight:var(--fw-label);text-transform:uppercase;letter-spacing:.12em;color:var(--invert);margin-bottom:12px;opacity:.7}
+.article-headline{font-size:calc(24px * var(--type-scale-mult));font-weight:700;color:var(--invert);letter-spacing:-.01em;line-height:1.2;margin-bottom:8px}
+.article-byline{font-size:12px;color:rgba(255,255,255,.55)}
+
+/* ----- TESTIMONIALS ----- */
+.testimonials{padding-bottom:var(--section-gap)}
+.test-item{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:0 32px;padding:40px var(--container-pad);border-bottom:1px solid var(--mode-border)}
+[data-components="constructivist"] .test-item{border:var(--container-border);margin-bottom:-3px}
+.test-quote{grid-column:1/4;font-size:calc(20px * var(--type-scale-mult));font-weight:400;color:var(--mode-text);line-height:1.5;letter-spacing:-.01em;font-style:italic}
+.test-attribution{grid-column:4;font-size:12px;color:var(--mode-text-muted);padding-top:8px}
+.test-attribution strong{display:block;color:var(--mode-text);font-weight:600;margin-bottom:2px;font-style:normal}
+
+/* ----- CTA ----- */
+.cta-section{padding:80px 0 var(--section-gap)}
+[data-components="constructivist"] .cta-section{border-top:var(--rule-thick) solid rgba(255,255,255,.2);border-bottom:var(--rule-thick) solid rgba(255,255,255,.2);padding:64px 0}
+.cta-grid{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:0 32px;align-items:center}
+.cta-headline{grid-column:1/3;font-size:calc(36px * var(--type-scale-mult));font-weight:700;color:var(--mode-text);letter-spacing:-.02em;line-height:1.1}
+.cta-action{grid-column:3/5;display:flex;align-items:center;gap:16px}
+
+/* ----- FOOTER ----- */
+.footer{border-top:1px solid var(--footer-border);padding:64px 0 32px;background:var(--footer-bg);color:var(--footer-fg)}
+[data-components="constructivist"] .footer{border-top:var(--rule-thick) solid rgba(255,255,255,.2)}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:0 32px;max-width:1320px;margin:0 auto;padding:0 40px}
+.footer-brand{grid-column:1}
+.footer-links-col{font-size:12px;font-weight:500}
+.footer-links-col a{display:block;color:var(--footer-fg);opacity:.6;text-decoration:none;margin-bottom:8px;font-size:12px;transition:opacity .15s}
+.footer-links-col a:hover{opacity:1}
+.footer-col-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--footer-fg);opacity:.4;margin-bottom:16px}
+.footer-bottom{grid-column:1/-1;border-top:1px solid var(--footer-border);margin-top:40px;padding-top:20px;font-size:11px;opacity:.5;display:flex;justify-content:space-between}
+
+/* ----- CONFIGURATOR ----- */
+.configurator{position:fixed;bottom:0;left:0;right:0;z-index:9998;background:var(--config-bg);border-top:1px solid var(--mode-border);padding:10px 20px;display:flex;align-items:center;gap:20px;font-size:11px;font-family:'Inter',system-ui,sans-serif;transition:transform .3s ease,background .4s ease;flex-wrap:wrap;justify-content:center}
+.configurator.minimized{transform:translateY(calc(100% - 34px))}
+.config-group{display:flex;align-items:center;gap:6px}
+.config-label{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mode-text-muted);white-space:nowrap}
+.config-btn{font-size:10px;font-weight:500;padding:4px 10px;border:1px solid var(--mode-border);background:var(--config-bg);color:var(--mode-text);cursor:pointer;font-family:'Inter',system-ui,sans-serif;transition:all .15s;letter-spacing:.02em;border-radius:0;min-height:28px}
+.config-btn:hover{border-color:var(--mode-text)}
+.config-btn.active{border-color:var(--mode-text);background:var(--mode-text);color:var(--mode-invert)}
+.config-select{font-size:10px;padding:4px 8px;border:1px solid var(--mode-border);background:var(--config-bg);color:var(--mode-text);font-family:'Inter',system-ui,sans-serif;cursor:pointer;border-radius:0;min-height:28px}
+.config-select option{background:var(--config-bg);color:var(--mode-text)}
+.config-color{width:26px;height:26px;border:1px solid var(--mode-border);cursor:pointer;padding:1px;background:var(--config-bg);border-radius:0;vertical-align:middle}
+.config-color:disabled{opacity:.3;cursor:not-allowed}
+.config-divider{width:1px;height:20px;background:var(--mode-border)}
+.config-toggle{display:flex;border:1px solid var(--mode-border)}
+.config-toggle-btn{font-size:10px;font-weight:500;padding:4px 14px;background:var(--config-bg);color:var(--mode-text-secondary);border:none;cursor:pointer;font-family:'Inter',system-ui,sans-serif;transition:all .15s;letter-spacing:.02em;border-radius:0;min-height:28px}
+.config-toggle-btn.active{background:var(--mode-text);color:var(--mode-invert)}
+.config-toggle-btn:first-child{border-right:1px solid var(--mode-border)}
+.config-minimize{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--config-bg);border:1px solid var(--mode-border);border-bottom:none;padding:3px 14px;font-size:10px;cursor:pointer;font-family:'Inter',system-ui,sans-serif;color:var(--mode-text-muted);letter-spacing:.04em;border-radius:0;line-height:1}
+
+/* ----- RESPONSIVE ----- */
+@media(max-width:1024px){
+  .grid,.vp-item,.eco-row,.event-item,.article-item,.test-item,.cta-grid,.footer-inner{grid-template-columns:1fr 1fr;gap:0 20px;max-width:100%;padding-left:24px;padding-right:24px}
+  .hero-content{grid-column:1/-1}.hero-photo-col{grid-column:1/-1;margin-top:32px}.hero-photo{width:100%;height:280px;margin-right:0}
+  .col-1,.col-1-2,.col-1-3,.col-2-3,.col-2-4,.col-3-4,.col-4,.col-full{grid-column:1/-1}
+  .vp-num,.eco-name,.event-date{grid-column:1}.vp-head,.eco-count,.event-name{grid-column:2}.vp-body,.eco-desc,.event-meta{grid-column:1/-1;margin-top:8px}
+  .test-quote{grid-column:1/-1}.test-attribution{grid-column:1/-1;margin-top:12px}
+  .cta-headline{grid-column:1/-1}.cta-action{grid-column:1/-1;margin-top:16px}
+  .article-overlay{margin-top:-80px}
+  .configurator{gap:10px;padding:8px 12px}.config-label{display:none}
+}
+@media(max-width:640px){
+  .grid,.vp-item,.eco-row,.event-item,.article-item,.test-item,.cta-grid,.footer-inner{grid-template-columns:1fr;padding:0 16px}
+  .hero{padding:120px 0 var(--section-gap)}.hero-title{font-size:36px}
+  .nav{padding:0 16px}.nav-links{display:none}
+  .section-title{font-size:26px}
+  .configurator{overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap;gap:6px;padding:6px}
+  .config-btn,.config-toggle-btn{padding:3px 8px;font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG LOGOS (hidden library) -->
+<div style="display:none" aria-hidden="true">
+  <svg id="logo-1" viewBox="0 0 240 24" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,3)"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="9" y="0" width="5" height="5" fill="currentColor"/><rect x="18" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="9" width="5" height="5" fill="currentColor"/><rect x="9" y="9" width="5" height="5" fill="currentColor"/><rect x="18" y="9" width="5" height="5" fill="currentColor"/><rect x="0" y="18" width="5" height="5" fill="currentColor"/><rect x="9" y="18" width="5" height="5" fill="currentColor"/><rect x="18" y="18" width="5" height="5" fill="currentColor"/></g><text x="31" y="18" font-family="Inter,system-ui,sans-serif" font-weight="600" font-size="12" fill="currentColor" letter-spacing=".01em">Swiss FinTech Association</text></svg>
+  <svg id="logo-2" viewBox="0 0 240 24" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2,2)"><rect x="8" y="0" width="6" height="8" fill="currentColor"/><rect x="0" y="8" width="6" height="5" fill="currentColor"/><rect x="16" y="8" width="6" height="5" fill="currentColor"/><rect x="8" y="13" width="6" height="8" fill="currentColor"/></g><text x="32" y="17" font-family="Inter,system-ui,sans-serif" font-weight="500" font-size="12" fill="currentColor" letter-spacing=".01em">Swiss FinTech Association</text></svg>
+  <svg id="logo-3" viewBox="0 0 240 24" xmlns="http://www.w3.org/2000/svg"><text font-family="Inter,system-ui,sans-serif" font-weight="900" font-size="18" fill="currentColor"><tspan x="0" y="19">S</tspan><tspan x="17" y="19">F</tspan><tspan x="32" y="19">T</tspan><tspan x="47" y="19">A</tspan></text><line x1="64" y1="4" x2="64" y2="17" stroke="currentColor" stroke-width="1"/><text x="71" y="17" font-family="Inter,system-ui,sans-serif" font-weight="500" font-size="10" fill="currentColor" letter-spacing=".03em">SWISS FINTECH ASSOCIATION</text></svg>
+  <svg id="logo-4" viewBox="0 0 240 28" xmlns="http://www.w3.org/2000/svg"><text x="0" y="15" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="15" fill="currentColor" letter-spacing="-.01em">Swiss FinTech</text><text x="0" y="28" font-family="Inter,system-ui,sans-serif" font-weight="400" font-size="12" fill="currentColor" letter-spacing=".02em">Association</text></svg>
+  <svg id="logo-5" viewBox="0 0 280 24" xmlns="http://www.w3.org/2000/svg"><text x="0" y="18" font-family="Inter,system-ui,sans-serif" font-weight="600" font-size="13" fill="currentColor" letter-spacing="-.01em">Swiss FinTech Association</text></svg>
+</div>
+
+<!-- NAVIGATION -->
+<header class="nav" id="nav">
+  <a href="#" class="nav-logo" id="nav-logo"></a>
+  <ul class="nav-links"><li><a href="#">About</a></li><li><a href="#">Members</a></li><li><a href="#">Events</a></li><li><a href="#">Institute</a></li><li><a href="#" class="nav-join">Join →</a></li></ul>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid">
+    <div class="hero-content">
+      <div class="hero-label">Swiss FinTech Association</div>
+      <h1 class="hero-title">The Center of Gravity<br>for Swiss FinTech</h1>
+      <p class="hero-desc">An independent association representing all stakeholders neutrally — fostering the Swiss FinTech ecosystem through advocacy, connection, promotion, and creation.</p>
+      <div class="hero-actions"><a href="#" class="btn btn-primary">Become a Member</a><a href="#" class="btn btn-secondary">Explore the Ecosystem</a></div>
+    </div>
+    <div class="hero-photo-col">
+      <div class="hero-photo"><div class="hero-photo-solid"></div></div>
+      <svg class="hero-geo" width="120" height="120" viewBox="0 0 120 120"><rect x="0" y="0" width="120" height="120"/></svg>
+      <svg class="hero-geo2" width="60" height="60" viewBox="0 0 60 60"><rect x="0" y="0" width="60" height="60"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPOSITIONS -->
+<section class="value-props">
+  <div class="grid" style="margin-bottom:40px"><div class="col-1-3"><div class="section-label">What We Do</div><h2 class="section-title">Driving Switzerland to its full potential as a global FinTech hub</h2></div></div>
+  <div class="vp-item"><span class="vp-num">01</span><h3 class="vp-head">Advocate</h3><p class="vp-body">Neutrally engaging all stakeholders to shape regulation and policy-making for the Swiss FinTech ecosystem.</p></div>
+  <div class="vp-item"><span class="vp-num">02</span><h3 class="vp-head">Connect</h3><p class="vp-body">A center of gravity — connecting stakeholders via events, Slack, and international FinTech hub partners.</p></div>
+  <div class="vp-item"><span class="vp-num">03</span><h3 class="vp-head">Promote</h3><p class="vp-body">Our international network promotes Swiss FinTech and gives members broad visibility for their products and services.</p></div>
+  <div class="vp-item"><span class="vp-num">04</span><h3 class="vp-head">Create</h3><p class="vp-body">Driving innovation by empowering individuals, start-ups, and corporates to explore new finance and technology themes.</p></div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section class="ecosystem">
+  <div class="grid" style="margin-bottom:32px"><div class="col-1-3"><div class="section-label">Our Ecosystem</div><h2 class="section-title">A thriving community across the Swiss FinTech landscape</h2></div></div>
+  <div class="grid eco-header-row"><div class="col-1" style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mode-text-muted)">Category</div><div class="col-2" style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mode-text-muted)">Active</div><div class="col-3-4" style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mode-text-muted)">Description</div></div>
+  <div class="eco-row"><span class="eco-name">Startups</span><span class="eco-count">180+</span><span class="eco-desc">Innovating across payments, wealth, insurance, blockchain, and regulatory technology.</span></div>
+  <div class="eco-row"><span class="eco-name">Investors</span><span class="eco-count">45+</span><span class="eco-desc">Venture capital, angel networks, and institutions funding the next generation of Swiss FinTech.</span></div>
+  <div class="eco-row"><span class="eco-name">Corporates</span><span class="eco-count">30+</span><span class="eco-desc">Banks, insurers, and financial institutions partnering with the FinTech ecosystem.</span></div>
+  <div class="eco-row"><span class="eco-name">Partners</span><span class="eco-count">25+</span><span class="eco-desc">Strategic alliances with international hubs, academic institutions, and industry organizations.</span></div>
+  <div class="eco-row"><span class="eco-name">FinTech Hubs</span><span class="eco-count">12</span><span class="eco-desc">Physical locations across Switzerland — Zug, Zurich, Geneva, Lugano, Basel, and beyond.</span></div>
+</section>
+
+<!-- EVENTS -->
+<section class="events">
+  <div class="grid" style="margin-bottom:32px"><div class="col-1-3"><div class="section-label">Upcoming Events</div><h2 class="section-title">Learn, connect, and grow at our networking activities</h2></div></div>
+  <div class="event-item"><span class="event-date">17 June 2026</span><h3 class="event-name">SFTA Afterwork Zug</h3><span class="event-meta">Zug · 19:00 CET</span></div>
+  <div class="event-item"><span class="event-date">18 June 2026</span><h3 class="event-name">AI Frontiers in Private Equity and Wealth Management</h3><span class="event-meta">Zurich · 18:00 CET</span></div>
+  <div class="event-item"><span class="event-date">19–25 June 2026</span><h3 class="event-name">Swiss FinTech Week 2026</h3><span class="event-meta">Multiple Venues · 09:00 CET</span></div>
+  <div style="margin-top:32px;margin-left:40px"><a href="#" class="btn btn-secondary">View all events</a></div>
+</section>
+
+<!-- ARTICLES -->
+<section class="articles">
+  <div class="grid" style="margin-bottom:40px"><div class="col-1-3"><div class="section-label">Latest Insights</div><h2 class="section-title">Glimpse into FinTech themes written by our community</h2></div></div>
+  <div class="article-item">
+    <div class="article-img"><div class="article-img-solid"></div><div class="article-img-gradient"></div></div>
+    <div class="article-overlay"><div class="article-tag">Artificial Intelligence</div><h3 class="article-headline">AI as a Catalyst for Stronger Risk Management in Swiss Finance</h3><span class="article-byline">Philip Weights · 11 May 2026</span></div>
+  </div>
+  <div class="article-item">
+    <div class="article-img"><div class="article-img-solid"></div><div class="article-img-gradient"></div></div>
+    <div class="article-overlay"><div class="article-tag">Accessibility</div><h3 class="article-headline">Accessibility in Fintech — Building Financial Tools for Everyone</h3><span class="article-byline">Philip Weights · 11 May 2026</span></div>
+  </div>
+  <div style="margin-left:40px"><a href="#" class="btn btn-secondary">Read all articles</a></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="grid" style="margin-bottom:16px"><div class="col-1-3"><div class="section-label">Testimonials</div><h2 class="section-title">Proof of the value we create</h2></div></div>
+  <div class="test-item"><p class="test-quote">"Being an entrepreneur means you often act quite independently on an island with your team and your clients. Yet, the answers to my most burning questions are probably out there and could get tapped from the experience of a wider network."</p><div class="test-attribution"><strong>Jeremy</strong>Simplewealth</div></div>
+  <div class="test-item"><p class="test-quote">"As an industry professional, it's been great to participate in the events that SFTA holds. SFTA has given me a much better picture of what's going on in the FinTech industry."</p><div class="test-attribution"><strong>Siri B.</strong>Industry Professional</div></div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-grid" style="max-width:1320px;margin:0 auto;padding:0 40px">
+    <h2 class="cta-headline">Join Switzerland's leading FinTech ecosystem.</h2>
+    <div class="cta-action"><a href="#" class="btn btn-primary">Become a Member</a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div style="font-weight:700;font-size:14px;margin-bottom:8px">Swiss FinTech Association</div><div style="font-size:12px;opacity:.55;max-width:220px;line-height:1.6">An independent association — the center of gravity for the Swiss FinTech ecosystem.</div></div>
+    <div class="footer-links-col"><div class="footer-col-title">Organization</div><a href="#">About</a><a href="#">Team</a><a href="#">Members</a><a href="#">Contact</a></div>
+    <div class="footer-links-col"><div class="footer-col-title">Activities</div><a href="#">Events</a><a href="#">Advocacy</a><a href="#">Mentoring</a><a href="#">Marketplace</a></div>
+    <div class="footer-links-col"><div class="footer-col-title">Institute</div><a href="#">Articles</a><a href="#">Videos</a><a href="#">Directory</a><a href="#">Reports</a></div>
+    <div class="footer-bottom"><span>© 2026 Swiss FinTech Association</span><span>Zug · Zurich · Geneva · Lugano · Basel</span></div>
+  </div>
+</footer>
+
+<!-- CONFIGURATOR -->
+<div class="configurator" id="configurator">
+  <button class="config-minimize" id="config-minimize" aria-label="Toggle configurator">—</button>
+  <div class="config-group"><span class="config-label">Logo</span><button class="config-btn logo-btn active" data-logo="1">1</button><button class="config-btn logo-btn" data-logo="2">2</button><button class="config-btn logo-btn" data-logo="3">3</button><button class="config-btn logo-btn" data-logo="4">4</button><button class="config-btn logo-btn" data-logo="5">5</button></div>
+  <span class="config-divider"></span>
+  <div class="config-group"><span class="config-label">Fonts</span><select class="config-select" id="font-select"><option value="classic-swiss">Classic Swiss</option><option value="light-architecture">Light Architecture</option><option value="bold-journal">Bold Journal</option><option value="technical-report">Technical Report</option><option value="poster-mode">Poster Mode</option></select></div>
+  <span class="config-divider"></span>
+  <div class="config-group"><span class="config-label">Palette</span><select class="config-select" id="palette-select"><option value="zurich-black">Zurich Black</option><option value="basel-blue">Basel Blue</option><option value="bern-stone">Bern Stone</option><option value="geneva-green">Geneva Green</option><option value="lugano-graphite">Lugano Graphite</option><option value="custom">⚙ Custom</option></select><input type="color" class="config-color" id="custom-accent" value="#e63946" title="Custom accent color" disabled><input type="color" class="config-color" id="custom-bg" value="#fafaf8" title="Custom background" disabled></div>
+  <span class="config-divider"></span>
+  <div class="config-group"><span class="config-label">Mode</span><div class="config-toggle" id="component-toggle"><button class="config-toggle-btn active" data-mode="classic">Classic</button><button class="config-toggle-btn" data-mode="constructivist">Constructivist</button></div></div>
+</div>
+
+<script>
+const html=document.documentElement,customAccent=document.getElementById('custom-accent'),customBg=document.getElementById('custom-bg'),paletteSelect=document.getElementById('palette-select');
+let currentPalette='zurich-black';
+
+// Logo
+function updateLogo(n){const svg=document.getElementById('logo-'+n),c=document.getElementById('nav-logo');c.innerHTML='';if(svg){const cl=svg.cloneNode(true);cl.removeAttribute('id');cl.style.display='';const vb=svg.viewBox.baseVal;cl.setAttribute('width',String(Math.round(vb.width*.85)));cl.setAttribute('height',String(Math.round(vb.height*.85)));c.appendChild(cl)}}
+document.querySelectorAll('.logo-btn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.logo-btn').forEach(x=>x.classList.remove('active'));this.classList.add('active');updateLogo(parseInt(this.dataset.logo))}));
+
+// Font
+document.getElementById('font-select').addEventListener('change',function(){html.setAttribute('data-font',this.value)});
+
+// Palette (FIXED)
+function applyCustom(){html.style.setProperty('--accent',customAccent.value);html.style.setProperty('--bg',customBg.value);const r=parseInt(customBg.value.slice(1,3),16),g=parseInt(customBg.value.slice(3,5),16),b=parseInt(customBg.value.slice(5,7),16);html.style.setProperty('--border','rgb('+Math.round(r*.88)+','+Math.round(g*.88)+','+Math.round(b*.88)+')')}
+paletteSelect.addEventListener('change',function(){currentPalette=this.value;html.setAttribute('data-palette',currentPalette);const isC=currentPalette==='custom';customAccent.disabled=!isC;customBg.disabled=!isC;if(isC){applyCustom()}else{['--accent','--bg','--border'].forEach(p=>html.style.removeProperty(p))}});
+customAccent.addEventListener('input',function(){if(currentPalette==='custom')html.style.setProperty('--accent',this.value)});
+customBg.addEventListener('input',function(){if(currentPalette==='custom'){html.style.setProperty('--bg',this.value);const r=parseInt(this.value.slice(1,3),16),g=parseInt(this.value.slice(3,5),16),b=parseInt(this.value.slice(5,7),16);html.style.setProperty('--border','rgb('+Math.round(r*.88)+','+Math.round(g*.88)+','+Math.round(b*.88)+')')}});
+
+// Mode toggle
+document.querySelectorAll('.config-toggle-btn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.config-toggle-btn').forEach(x=>x.classList.remove('active'));this.classList.add('active');html.setAttribute('data-components',this.dataset.mode)}));
+
+// Minimize
+let cfgMin=false;document.getElementById('config-minimize').addEventListener('click',function(){cfgMin=!cfgMin;document.getElementById('configurator').classList.toggle('minimized',cfgMin);this.textContent=cfgMin?'+':'—'});
+
+// Nav scroll
+let ls=0,nv=true;window.addEventListener('scroll',()=>{const st=window.scrollY,n=document.getElementById('nav');if(st>ls&&st>200&&nv){n.classList.add('hidden');nv=false}else if(st<ls&&!nv){n.classList.remove('hidden');nv=true}ls=st},{passive:true});
+
+updateLogo(1);
+</script>
+</body>
+</html>

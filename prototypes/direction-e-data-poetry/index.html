@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="terminal-green">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiss FinTech Association — Direction E: Data Poetry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .4s ease,color .4s ease}
+
+  :root,[data-palette="terminal-green"]{
+    --primary:#00ff88;--primary-dim:rgba(0,255,136,.15);--primary-glow:0 0 20px rgba(0,255,136,.2);
+    --accent:#ff6b6b;--accent-dim:rgba(255,107,107,.15);
+    --bg:#0d1117;--surface:#161b22;--surface-alt:#21262d;
+    --text:#e6edf3;--text-secondary:#8b949e;--text-muted:#6e7681;
+    --border:rgba(0,255,136,.12);--border-light:rgba(0,255,136,.06);
+    --shadow-sm:0 0 12px rgba(0,255,136,.05);--shadow-md:0 0 30px rgba(0,255,136,.1);
+    --radius-sm:2px;--radius-md:6px;--radius-lg:8px;
+    --font-display:'DM Sans',system-ui,sans-serif;--font-mono:'DM Mono',monospace;--font-num:'DM Mono',monospace;
+  }
+  [data-palette="signal-blue"]{
+    --primary:#3b82f6;--primary-dim:rgba(59,130,246,.15);--primary-glow:0 0 20px rgba(59,130,246,.2);
+    --accent:#f59e0b;--accent-dim:rgba(245,158,11,.15);
+    --bg:#0f1729;--surface:#1a2744;--surface-alt:#243456;
+    --text:#e2e8f0;--text-secondary:#94a3b8;--text-muted:#64748b;
+    --border:rgba(59,130,246,.12);--border-light:rgba(59,130,246,.06);
+    --shadow-sm:0 0 12px rgba(59,130,246,.05);--shadow-md:0 0 30px rgba(59,130,246,.1);
+  }
+  [data-palette="amber-data"]{
+    --primary:#f59e0b;--primary-dim:rgba(245,158,11,.15);--primary-glow:0 0 20px rgba(245,158,11,.2);
+    --accent:#06b6d4;--accent-dim:rgba(6,182,212,.15);
+    --bg:#1a1810;--surface:#242210;--surface-alt:#302d18;
+    --text:#f5f0e0;--text-secondary:#b0a880;--text-muted:#807858;
+    --border:rgba(245,158,11,.12);--border-light:rgba(245,158,11,.06);
+    --shadow-sm:0 0 12px rgba(245,158,11,.05);--shadow-md:0 0 30px rgba(245,158,11,.1);
+  }
+  [data-palette="heat-map"]{
+    --primary:#ef4444;--primary-dim:rgba(239,68,68,.15);--primary-glow:0 0 20px rgba(239,68,68,.2);
+    --accent:#3b82f6;--accent-dim:rgba(59,130,246,.15);
+    --bg:#1c1919;--surface:#2d2424;--surface-alt:#3d3030;
+    --text:#f0e8e8;--text-secondary:#b8a0a0;--text-muted:#887878;
+    --border:rgba(239,68,68,.12);--border-light:rgba(239,68,68,.06);
+    --shadow-sm:0 0 12px rgba(239,68,68,.05);--shadow-md:0 0 30px rgba(239,68,68,.1);
+  }
+  [data-palette="mono-chrome"]{
+    --primary:#64748b;--primary-dim:rgba(100,116,139,.15);--primary-glow:0 0 20px rgba(100,116,139,.2);
+    --accent:#0ea5e9;--accent-dim:rgba(14,165,233,.15);
+    --bg:#fafbfc;--surface:#f1f5f9;--surface-alt:#e2e8f0;
+    --text:#0f172a;--text-secondary:#475569;--text-muted:#94a3b8;
+    --border:rgba(100,116,139,.12);--border-light:rgba(100,116,139,.06);
+    --shadow-sm:0 1px 3px rgba(0,0,0,.04);--shadow-md:0 4px 16px rgba(0,0,0,.06);
+  }
+
+  .palette-switcher{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:10px;background:var(--surface);padding:12px 10px;border-radius:8px;box-shadow:var(--shadow-md);border:1px solid var(--border)}
+  .palette-btn{width:28px;height:28px;border-radius:2px;border:2px solid transparent;cursor:pointer;transition:all .3s ease;position:relative;display:flex;align-items:center;justify-content:center}
+  .palette-btn:hover{transform:scale(1.15);box-shadow:var(--primary-glow)}
+  .palette-btn.active{border-color:var(--primary);box-shadow:var(--primary-glow)}
+  .palette-btn .tooltip{position:absolute;right:40px;background:var(--surface);color:var(--text);padding:4px 10px;border-radius:var(--radius-sm);font-size:10px;font-family:var(--font-mono);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;border:1px solid var(--border)}
+  .palette-btn:hover .tooltip{opacity:1}
+  .palette-dot{width:14px;height:14px;border-radius:2px}
+
+  .container{max-width:1240px;margin:0 auto;padding:0 36px}
+  .section{padding:96px 0}
+  .section-label{font-family:var(--font-mono);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.15em;color:var(--primary);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+  .section-label::before{content:'#';opacity:.5}
+  .section-title{font-family:var(--font-display);font-size:clamp(30px,4.5vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin-bottom:16px;color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:12px;font-weight:500;cursor:pointer;transition:all .3s ease;text-decoration:none;border:1px solid var(--border);min-height:46px;letter-spacing:.04em}
+  .btn-primary{background:var(--primary-dim);color:var(--primary);border-color:var(--primary)}.btn-primary:hover{background:var(--primary);color:var(--bg);box-shadow:var(--primary-glow)}
+  .btn-outline{background:transparent;color:var(--text);border-color:var(--border)}.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+  .btn-accent{background:var(--accent-dim);color:var(--accent);border-color:var(--accent)}.btn-accent:hover{background:var(--accent);color:var(--bg)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .data-line{height:1px;background:var(--border);width:100%;position:relative;overflow:hidden}
+  .data-line::after{content:'';position:absolute;left:0;top:0;height:100%;width:30%;background:var(--primary);opacity:.3;animation:scan 3s ease-in-out infinite}
+  @keyframes scan{0%{left:-30%}100%{left:100%}}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:0 36px;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,17,23,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+  .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:600;font-size:14px;font-family:var(--font-mono);letter-spacing:.02em}
+  .nav-logo-mark{width:30px;height:30px;background:var(--primary-dim);border:1px solid var(--primary);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--primary);font-family:var(--font-mono);font-size:13px;font-weight:500}
+  .nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--text-secondary);font-size:12px;font-family:var(--font-mono);font-weight:500;letter-spacing:.02em;transition:color .2s}.nav-links a:hover{color:var(--primary)}
+
+  .hero{padding:150px 0 100px;position:relative;overflow:hidden;background:var(--bg)}
+  .hero-bg-pattern{position:absolute;inset:0;opacity:.03;pointer-events:none;background-image:radial-gradient(var(--primary) 1px,transparent 1px);background-size:24px 24px}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--primary-dim);border:1px solid var(--primary);padding:5px 14px;font-family:var(--font-mono);font-size:11px;color:var(--primary);margin-bottom:24px;letter-spacing:.04em}
+  .hero-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--primary);animation:pulse 1.5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 6px var(--primary)}50%{opacity:.3;box-shadow:none}}
+  .hero-title{font-family:var(--font-display);font-size:clamp(36px,5.5vw,62px);font-weight:600;letter-spacing:-.02em;line-height:1.06;color:var(--text);margin-bottom:24px}
+  .hero-title .accent{color:var(--primary);font-family:var(--font-mono);font-weight:400}
+  .hero-desc{font-size:16px;color:var(--text-secondary);line-height:1.7;max-width:460px;margin-bottom:36px;font-family:var(--font-mono);font-weight:300}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-visual{display:flex;align-items:center;justify-content:center;position:relative}
+  .hero-chart{width:380px;height:300px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;position:relative;overflow:hidden}
+  .chart-bar{position:absolute;bottom:24px;background:var(--primary-dim);border:1px solid var(--primary);transition:height .6s cubic-bezier(.16,1,.3,1)}
+  .chart-bar:nth-child(1){left:30px;width:24px;height:40%}.chart-bar:nth-child(2){left:66px;width:24px;height:55%}.chart-bar:nth-child(3){left:102px;width:24px;height:35%}
+  .chart-bar:nth-child(4){left:138px;width:24px;height:70%;background:var(--primary);border-color:var(--primary)}
+  .chart-bar:nth-child(5){left:174px;width:24px;height:50%}.chart-bar:nth-child(6){left:210px;width:24px;height:80%;border-color:var(--accent);background:var(--accent-dim)}
+  .chart-bar:nth-child(7){left:246px;width:24px;height:60%}.chart-bar:nth-child(8){left:282px;width:24px;height:45%}
+  .chart-label{position:absolute;bottom:6px;font-family:var(--font-mono);font-size:9px;color:var(--text-muted)}
+  .chart-sparkline{position:absolute;top:40px;right:20px;width:100px;height:40px;opacity:.3}
+  .hero-data-point{position:absolute;top:30px;right:50px;background:var(--surface);border:1px solid var(--border);padding:8px 14px;font-family:var(--font-mono);font-size:10px}
+  .data-val{color:var(--primary);font-size:18px;font-weight:500}
+
+  .value-props{background:var(--bg)}
+  .value-card{background:var(--surface);border:1px solid var(--border);padding:28px;transition:all .3s ease;position:relative}
+  .value-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--primary);transition:height .3s ease}
+  .value-card:hover::before{height:100%}.value-card:hover{border-color:var(--primary);box-shadow:var(--primary-glow)}
+  .value-number{font-family:var(--font-mono);font-size:11px;color:var(--primary);margin-bottom:12px;letter-spacing:.04em}
+  .value-title{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+  .value-desc{font-size:13px;color:var(--text-secondary);line-height:1.7;font-family:var(--font-mono);font-weight:300}
+
+  .ecosystem{background:var(--surface);position:relative}
+  .ecosystem::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px);background-size:100% 48px;opacity:.3;pointer-events:none}
+  .eco-card{background:var(--bg);border:1px solid var(--border);padding:24px 20px;text-align:center;transition:all .3s ease;cursor:pointer;text-decoration:none;color:inherit;display:block;position:relative;z-index:1}
+  .eco-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:var(--primary-glow)}
+  .eco-num{font-family:var(--font-mono);font-size:40px;font-weight:300;color:var(--primary);line-height:1;letter-spacing:-.04em}
+  .eco-label{font-size:12px;font-weight:500;color:var(--text);margin-top:8px;font-family:var(--font-mono);letter-spacing:.02em}
+  .eco-sublabel{font-size:10px;color:var(--text-muted);margin-top:4px;font-family:var(--font-mono)}
+
+  .events{background:var(--bg)}
+  .event-card{background:var(--surface);border:1px solid var(--border);overflow:hidden;transition:all .3s ease;display:flex}
+  .event-card:hover{transform:translateY(-2px);border-color:var(--primary)}
+  .event-date{min-width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--primary-dim);color:var(--primary);padding:14px;gap:2px;font-family:var(--font-mono)}
+  .event-date-day{font-size:26px;font-weight:300;line-height:1}
+  .event-date-month{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
+  .event-info{padding:18px 22px;flex:1}
+  .event-featured{display:inline-block;background:var(--accent-dim);color:var(--accent);font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;margin-bottom:8px;font-family:var(--font-mono)}
+  .event-title{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
+  .event-meta{font-size:11px;color:var(--text-muted);display:flex;gap:14px;font-family:var(--font-mono)}
+
+  .articles{background:var(--surface)}
+  .article-card{background:var(--bg);border:1px solid var(--border);overflow:hidden;transition:all .3s ease;cursor:pointer}
+  .article-card:hover{transform:translateY(-2px);border-color:var(--primary)}
+  .article-img{width:100%;height:160px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;overflow:hidden}
+  .article-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--bg),transparent 50%)}
+  .article-body{padding:18px 22px}
+  .article-date{font-size:10px;color:var(--primary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;font-family:var(--font-mono)}
+  .article-title{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px;line-height:1.4}
+  .article-author{font-size:11px;color:var(--text-muted);font-family:var(--font-mono)}
+
+  .testimonials{background:var(--bg)}
+  .testimonial-card{background:var(--surface);border:1px solid var(--border);padding:26px;position:relative}
+  .testimonial-card::before{content:'>';position:absolute;top:20px;right:22px;font-family:var(--font-mono);color:var(--primary);font-size:18px}
+  .testimonial-quote{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:16px}
+  .testimonial-author{font-size:12px;font-weight:600;color:var(--text);font-family:var(--font-mono)}
+  .testimonial-role{font-size:10px;color:var(--text-muted);margin-top:2px;font-family:var(--font-mono)}
+
+  .cta-banner{background:var(--surface);padding:72px 0;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .cta-banner::before{content:'';position:absolute;inset:0;background-image:radial-gradient(var(--primary) 1px,transparent 1px);background-size:20px 20px;opacity:.04;pointer-events:none}
+  .cta-banner-title{font-family:var(--font-display);font-size:clamp(26px,4vw,40px);font-weight:600;color:var(--text);margin-bottom:16px;position:relative}
+  .cta-banner-desc{font-size:14px;color:var(--text-secondary);max-width:480px;margin:0 auto 30px;line-height:1.6;font-family:var(--font-mono);position:relative}
+
+  .footer{background:var(--bg);color:var(--text-secondary);padding:56px 0 28px;border-top:1px solid var(--border)}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.5fr;gap:32px;margin-bottom:40px}
+  .footer-logo-mark{width:26px;height:26px;background:var(--primary-dim);border:1px solid var(--primary);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--primary);font-family:var(--font-mono);font-size:11px}
+  .footer-brand{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--text);font-family:var(--font-mono);font-weight:600;font-size:13px}
+  .footer-desc{font-size:11px;line-height:1.7;margin-bottom:14px;max-width:260px}
+  .footer-col-title{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.15em;color:var(--primary);margin-bottom:14px;font-family:var(--font-mono)}
+  .footer-links{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .footer-links a{color:var(--text-secondary);text-decoration:none;font-size:11px;font-family:var(--font-mono);transition:color .2s}.footer-links a:hover{color:var(--primary)}
+  .footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-family:var(--font-mono)}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.3,0,0,1),transform .6s cubic-bezier(.3,0,0,1)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
+
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  @media(max-width:1024px){.hero-grid{grid-template-columns:1fr;gap:48px}.hero-visual{display:none}.footer-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:768px){.container{padding:0 20px}.section{padding:64px 0}.nav-links{display:none}.hero{padding:120px 0 64px}.grid-2,.grid-3,.grid-5{grid-template-columns:1fr}.event-card{flex-direction:column}.event-date{flex-direction:row;min-width:auto}.footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="palette-switcher" aria-label="Color palette switcher">
+  <button class="palette-btn active" data-palette="terminal-green" onclick="switchPalette('terminal-green',this)"><span class="tooltip">Terminal Green</span><span class="palette-dot" style="background:#00ff88"></span></button>
+  <button class="palette-btn" data-palette="signal-blue" onclick="switchPalette('signal-blue',this)"><span class="tooltip">Signal Blue</span><span class="palette-dot" style="background:#3b82f6"></span></button>
+  <button class="palette-btn" data-palette="amber-data" onclick="switchPalette('amber-data',this)"><span class="tooltip">Amber Data</span><span class="palette-dot" style="background:#f59e0b"></span></button>
+  <button class="palette-btn" data-palette="heat-map" onclick="switchPalette('heat-map',this)"><span class="tooltip">Heat Map</span><span class="palette-dot" style="background:#ef4444"></span></button>
+  <button class="palette-btn" data-palette="mono-chrome" onclick="switchPalette('mono-chrome',this)"><span class="tooltip">Mono Chrome</span><span class="palette-dot" style="background:#64748b"></span></button>
+</nav>
+
+<header class="nav">
+  <a href="#" class="nav-logo"><span class="nav-logo-mark">&lt;/&gt;</span><span>Swiss FinTech Association</span></a>
+  <ul class="nav-links"><li><a href="#">/about</a></li><li><a href="#">/members</a></li><li><a href="#">/events</a></li><li><a href="#">/institute</a></li><li><a href="#" class="btn btn-primary" style="min-height:38px;padding:8px 18px;font-size:11px">$ join</a></li></ul>
+</header>
+
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="container"><div class="hero-grid">
+    <div>
+      <div class="hero-badge reveal"><span class="hero-badge-dot"></span> sys.status = operational</div>
+      <h1 class="hero-title reveal reveal-delay-1">The <span class="accent">Center of Gravity</span> for Swiss FinTech</h1>
+      <p class="hero-desc reveal reveal-delay-2">> An independent association representing all stakeholders. Fostering the Swiss FinTech ecosystem through data-driven advocacy, connection, promotion, and creation.</p>
+      <div class="hero-actions reveal reveal-delay-3"><a href="#" class="btn btn-primary">→ Become a Member</a><a href="#" class="btn btn-outline">Explore Ecosystem</a></div>
+    </div>
+    <div class="hero-visual reveal reveal-delay-2">
+      <div class="hero-chart">
+        <div class="chart-bar"></div><div class="chart-bar"></div><div class="chart-bar"></div><div class="chart-bar"></div><div class="chart-bar"></div><div class="chart-bar"></div><div class="chart-bar"></div><div class="chart-bar"></div>
+        <span class="chart-label" style="left:24px">Q1</span><span class="chart-label" style="left:96px">Q2</span><span class="chart-label" style="left:168px">Q3</span><span class="chart-label" style="left:242px">Q4</span>
+        <svg class="chart-sparkline" viewBox="0 0 100 40"><path d="M0,35 L20,30 L40,25 L60,15 L80,20 L100,8" fill="none" stroke="var(--primary)" stroke-width="1.5"/></svg>
+      </div>
+      <div class="hero-data-point"><span style="color:var(--text-muted)">ecosystem.growth</span><br><span class="data-val">+32.7%</span> <span style="color:var(--primary);font-size:10px">▲ YoY</span></div>
+    </div>
+  </div></div>
+  <div class="data-line"></div>
+</section>
+
+<section class="value-props section"><div class="container">
+  <div style="text-align:center;margin-bottom:56px"><div class="section-label reveal">fn what_we_do()</div><h2 class="section-title reveal reveal-delay-1">Driving Switzerland to realise its full potential as a global FinTech hub</h2></div>
+  <div class="grid-2">
+    <div class="value-card reveal"><div class="value-number">[01]</div><h3 class="value-title">Advocate</h3><p class="value-desc">Neutrally engaging all stakeholders in focused dialogue to shape regulation and policy-making for the Swiss FinTech ecosystem.</p></div>
+    <div class="value-card reveal reveal-delay-1"><div class="value-number">[02]</div><h3 class="value-title">Connect</h3><p class="value-desc">A center of gravity connecting stakeholders via events, Slack, and international network of FinTech hub partners globally.</p></div>
+    <div class="value-card reveal reveal-delay-2"><div class="value-number">[03]</div><h3 class="value-title">Promote</h3><p class="value-desc">Our international network promotes the Swiss FinTech ecosystem and empowers members to reach broad visibility worldwide.</p></div>
+    <div class="value-card reveal reveal-delay-3"><div class="value-number">[04]</div><h3 class="value-title">Create</h3><p class="value-desc">Driving innovation by empowering individuals, start-ups, and corporates to define best practices and explore new technology themes.</p></div>
+  </div>
+</div></section>
+
+<section class="ecosystem section"><div class="container">
+  <div style="text-align:center;margin-bottom:56px;position:relative;z-index:1"><div class="section-label reveal">SELECT * FROM ecosystem</div><h2 class="section-title reveal reveal-delay-1">A thriving community across the Swiss FinTech landscape</h2></div>
+  <div class="grid-5">
+    <a href="#" class="eco-card reveal"><div class="eco-num">180+</div><div class="eco-label">startups</div><div class="eco-sublabel">Innovating Finance</div></a>
+    <a href="#" class="eco-card reveal reveal-delay-1"><div class="eco-num">45+</div><div class="eco-label">investors</div><div class="eco-sublabel">Funding Future</div></a>
+    <a href="#" class="eco-card reveal reveal-delay-2"><div class="eco-num">30+</div><div class="eco-label">corporates</div><div class="eco-sublabel">Enterprise Partners</div></a>
+    <a href="#" class="eco-card reveal reveal-delay-3"><div class="eco-num">25+</div><div class="eco-label">partners</div><div class="eco-sublabel">Strategic Alliances</div></a>
+    <a href="#" class="eco-card reveal reveal-delay-4"><div class="eco-num">12</div><div class="eco-label">hubs</div><div class="eco-sublabel">Across CH</div></a>
+  </div>
+</div></section>
+
+<section class="events section"><div class="container">
+  <div style="margin-bottom:48px"><div class="section-label reveal">events.upcoming()</div><h2 class="section-title reveal reveal-delay-1">Learn, connect, and grow at our gatherings</h2></div>
+  <div class="grid-3">
+    <div class="event-card reveal"><div class="event-date"><span class="event-date-day">17</span><span class="event-date-month">Jun</span></div><div class="event-info"><span class="event-featured">featured</span><h3 class="event-title">SFTA Afterwork Zug — June 17</h3><div class="event-meta"><span>📍 Zug</span><span>🕐 19:00 CET</span></div></div></div>
+    <div class="event-card reveal reveal-delay-1"><div class="event-date"><span class="event-date-day">18</span><span class="event-date-month">Jun</span></div><div class="event-info"><h3 class="event-title">AI Frontiers in Private Equity & Wealth Management</h3><div class="event-meta"><span>📍 Zurich</span><span>🕐 18:00 CET</span></div></div></div>
+    <div class="event-card reveal reveal-delay-2"><div class="event-date"><span class="event-date-day">19</span><span class="event-date-month">Jun</span></div><div class="event-info"><span class="event-featured">featured</span><h3 class="event-title">Swiss FinTech Week 2026</h3><div class="event-meta"><span>📍 Multi-Venue</span><span>🕐 09:00 CET</span></div></div></div>
+  </div>
+  <div style="text-align:center;margin-top:32px" class="reveal"><a href="#" class="btn btn-outline">View All Events →</a></div>
+</div></section>
+
+<section class="articles section"><div class="container">
+  <div style="margin-bottom:48px"><div class="section-label reveal">insights.latest[0..3]</div><h2 class="section-title reveal reveal-delay-1">Glimpse into FinTech themes by our community</h2></div>
+  <div class="grid-3">
+    <div class="article-card reveal" tabindex="0"><div class="article-img">📊</div><div class="article-body"><div class="article-date">2026-05-11</div><h3 class="article-title">AI as a Catalyst for Stronger Risk Management in Swiss Finance</h3><div class="article-author">by Philip Weights</div></div></div>
+    <div class="article-card reveal reveal-delay-1" tabindex="0"><div class="article-img">♿</div><div class="article-body"><div class="article-date">2026-05-11</div><h3 class="article-title">Accessibility in Fintech — Building Financial Tools for Everyone</h3><div class="article-author">by Philip Weights</div></div></div>
+    <div class="article-card reveal reveal-delay-2" tabindex="0"><div class="article-img">💡</div><div class="article-body"><div class="article-date">2026-02-17</div><h3 class="article-title">Digital Group Giving in Switzerland: A FinTech Infrastructure Gap</h3><div class="article-author">by Thomas Brändle</div></div></div>
+  </div>
+</div></section>
+
+<section class="testimonials section"><div class="container">
+  <div style="text-align:center;margin-bottom:48px"><div class="section-label reveal">feedback.sample()</div><h2 class="section-title reveal reveal-delay-1">Proof of the value we create</h2></div>
+  <div class="grid-3">
+    <div class="testimonial-card reveal"><p class="testimonial-quote">"Meeting and networking with other entrepreneurs is how you learn from collective experience. The answers to my most burning questions are out there."</p><div class="testimonial-author">@jeremy</div><div class="testimonial-role">Simplewealth</div></div>
+    <div class="testimonial-card reveal reveal-delay-1"><p class="testimonial-quote">"SFTA has given me a much better picture of what's happening in FinTech in Switzerland. I've been able to meet professionals to share experiences with."</p><div class="testimonial-author">@siri_b</div><div class="testimonial-role">Industry Professional</div></div>
+    <div class="testimonial-card reveal reveal-delay-2"><p class="testimonial-quote">"The traditional wait-and-see approach from investors must evolve to benefit those working to make Switzerland number one in innovation."</p><div class="testimonial-author">@martin_kleiner</div><div class="testimonial-role">Economic Development Officer</div></div>
+  </div>
+</div></section>
+
+<section class="cta-banner"><div class="container">
+  <h2 class="cta-banner-title reveal">Join Switzerland's Leading FinTech Ecosystem</h2>
+  <p class="cta-banner-desc reveal reveal-delay-1">> Enhance your knowledge. Develop business opportunities. Engage with partners. The data shows: membership works.</p>
+  <div class="reveal reveal-delay-2"><a href="#" class="btn btn-accent">$ join --now</a></div>
+</div></section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div><div class="footer-brand"><span class="footer-logo-mark">&lt;/&gt;</span>Swiss FinTech Association</div><p class="footer-desc">> An independent association — the center of gravity for the Swiss FinTech ecosystem. Data-driven. Community-powered.</p></div>
+    <div><div class="footer-col-title">Organization</div><ul class="footer-links"><li><a href="#">/about</a></li><li><a href="#">/team</a></li><li><a href="#">/members</a></li><li><a href="#">/contact</a></li></ul></div>
+    <div><div class="footer-col-title">Activities</div><ul class="footer-links"><li><a href="#">/events</a></li><li><a href="#">/advocacy</a></li><li><a href="#">/mentoring</a></li><li><a href="#">/marketplace</a></li></ul></div>
+    <div><div class="footer-col-title">Institute</div><ul class="footer-links"><li><a href="#">/articles</a></li><li><a href="#">/videos</a></li><li><a href="#">/directory</a></li><li><a href="#">/reports</a></li></ul></div>
+    <div><div class="footer-col-title">Stay Informed</div><p style="font-size:11px;margin-bottom:10px;line-height:1.6;font-family:var(--font-mono)">> subscribe(newsletter)</p><a href="#" class="btn btn-primary" style="font-size:11px;padding:8px 18px;min-height:38px">$ signup --now</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Swiss FinTech Association</span><span>🇨🇭 Zug · Zurich · Geneva · Lugano · Basel</span></div>
+</div></footer>
+
+<script>
+  function switchPalette(name,btn){document.documentElement.setAttribute('data-palette',name);document.querySelectorAll('.palette-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+  const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

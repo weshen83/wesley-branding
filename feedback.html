@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFTA Rebranding — Share Your Feedback</title>
+<style>
+  :root {
+    --fs-bg: #fafaf8;
+    --fs-surface: #ffffff;
+    --fs-text: #1a1a1a;
+    --fs-text-secondary: #6b6b6b;
+    --fs-border: #e5e5e0;
+    --fs-border-focus: #3b3b3b;
+    --fs-accent: #3b3b3b;
+    --fs-accent-text: #ffffff;
+    --fs-error: #c44;
+    --fs-success: #2a7d4f;
+    --fs-radius: 4px;
+    --fs-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--fs-font);
+    background: var(--fs-bg);
+    color: var(--fs-text);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    min-height: 100dvh;
+  }
+  .form-shell { max-width: 640px; margin: 0 auto; padding: 24px 20px 80px; }
+  .progress-bar { display: flex; gap: 6px; margin-bottom: 32px; }
+  .progress-step { flex: 1; height: 4px; background: var(--fs-border); border-radius: 2px; transition: background 0.2s; }
+  .progress-step.completed { background: var(--fs-accent); }
+  .progress-step.active { background: var(--fs-accent); }
+  .progress-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--fs-text-secondary); margin-bottom: 8px; }
+  .step { display: none; }
+  .step.active { display: block; }
+  .step-title { font-size: 22px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .step-description { font-size: 15px; color: var(--fs-text-secondary); margin-bottom: 24px; line-height: 1.5; }
+  .field-group { margin-bottom: 24px; }
+  .field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--fs-text); }
+  .field-hint { font-size: 13px; color: var(--fs-text-secondary); margin-bottom: 8px; line-height: 1.45; }
+  .field-error { font-size: 13px; color: var(--fs-error); margin-top: 4px; display: none; }
+  .field-error.visible { display: block; }
+  textarea, input[type="text"], input[type="email"], select {
+    width: 100%; font-family: var(--fs-font); font-size: 16px;
+    padding: 12px 14px; border: 1.5px solid var(--fs-border); border-radius: var(--fs-radius);
+    background: var(--fs-surface); color: var(--fs-text);
+    -webkit-appearance: none; appearance: none; transition: border-color 0.15s; min-height: 48px;
+  }
+  textarea:focus, input:focus, select:focus { outline: none; border-color: var(--fs-border-focus); }
+  textarea { resize: vertical; min-height: 100px; }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+  }
+  .rank-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--fs-border); border-radius: var(--fs-radius); margin-bottom: 10px; background: var(--fs-surface); min-height: 54px; }
+  .rank-number { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--fs-border); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; color: var(--fs-text-secondary); }
+  .rank-number.assigned { background: var(--fs-accent); border-color: var(--fs-accent); color: var(--fs-accent-text); }
+  .rank-label { flex: 1; font-size: 14px; font-weight: 500; min-width: 0; }
+  .rank-row select { width: auto; min-width: 80px; min-height: 44px; font-size: 15px; padding: 8px 36px 8px 12px; }
+  .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .logo-option { aspect-ratio: 1; border: 2px solid var(--fs-border); border-radius: var(--fs-radius); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--fs-text-secondary); transition: border-color 0.15s, background 0.15s; min-height: 80px; background: var(--fs-surface); }
+  .logo-option.selected { border-color: var(--fs-accent); background: #f5f5f2; color: var(--fs-text); }
+  .swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 20px; }
+  .swatch { aspect-ratio: 1; border-radius: var(--fs-radius); cursor: pointer; border: 2px solid transparent; transition: border-color 0.15s, transform 0.1s; min-width: 44px; min-height: 44px; }
+  .swatch.selected { border-color: var(--fs-accent); transform: scale(1.08); }
+  .direction-subsection { border: 1.5px solid var(--fs-border); border-radius: var(--fs-radius); padding: 20px; margin-bottom: 20px; }
+  .direction-subsection h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .direction-subsection .dir-tagline { font-size: 14px; color: var(--fs-text-secondary); margin-bottom: 16px; }
+  .checkbox-group, .radio-group { display: flex; flex-direction: column; gap: 8px; }
+  .checkbox-label, .radio-label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid var(--fs-border); border-radius: var(--fs-radius); cursor: pointer; font-size: 14px; min-height: 48px; background: var(--fs-surface); transition: border-color 0.15s; }
+  .checkbox-label:has(input:checked), .radio-label:has(input:checked) { border-color: var(--fs-accent); background: #f5f5f2; }
+  .checkbox-label input, .radio-label input { width: 20px; height: 20px; accent-color: var(--fs-accent); }
+  .btn-row { display: flex; gap: 12px; margin-top: 32px; }
+  .btn { font-family: var(--fs-font); font-size: 15px; font-weight: 600; padding: 14px 28px; border-radius: var(--fs-radius); cursor: pointer; border: none; min-height: 48px; transition: opacity 0.15s, background 0.15s; }
+  .btn:active { opacity: 0.85; }
+  .btn-primary { background: var(--fs-accent); color: var(--fs-accent-text); flex: 1; }
+  .btn-secondary { background: transparent; color: var(--fs-text); border: 1.5px solid var(--fs-border); }
+  .btn-save { background: transparent; color: var(--fs-text-secondary); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; padding: 12px; border: none; cursor: pointer; }
+  .draft-banner { background: #fef9e7; border: 1px solid #f0d97e; border-radius: var(--fs-radius); padding: 12px 16px; font-size: 14px; margin-bottom: 24px; display: none; }
+  .draft-banner.visible { display: block; }
+  .success-state { text-align: center; padding: 60px 20px; }
+  .success-state h2 { font-size: 26px; margin-bottom: 12px; }
+  .success-state p { font-size: 16px; color: var(--fs-text-secondary); line-height: 1.6; max-width: 420px; margin: 0 auto 24px; }
+  .honeypot { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; overflow: hidden; }
+  @media (min-width: 600px) {
+    .form-shell { padding: 40px 32px 100px; }
+    .step-title { font-size: 26px; }
+    .logo-grid { grid-template-columns: repeat(5, 1fr); }
+    .btn-row { justify-content: flex-end; }
+    .btn-primary { flex: 0 1 auto; min-width: 180px; }
+  }
+</style>
+</head>
+<body>
+<div class="form-shell">
+  <div class="progress-label">
+    <span>Step <span id="currentStepNum">1</span> of 7</span>
+    <span id="stepName">Overall</span>
+  </div>
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-step active" data-step="1"></div>
+    <div class="progress-step" data-step="2"></div>
+    <div class="progress-step" data-step="3"></div>
+    <div class="progress-step" data-step="4"></div>
+    <div class="progress-step" data-step="5"></div>
+    <div class="progress-step" data-step="6"></div>
+    <div class="progress-step" data-step="7"></div>
+  </div>
+  <div class="draft-banner" id="draftBanner">
+    You have a saved draft from <span id="draftDate"></span>.
+    <button type="button" class="btn-save" onclick="restoreDraft()">Restore draft</button>
+    &middot;
+    <button type="button" class="btn-save" onclick="clearDraft()">Start fresh</button>
+  </div>
+  <form id="feedbackForm" action="https://formspree.io/f/mojzpkno" method="POST" novalidate>
+    <div class="honeypot" aria-hidden="true">
+      <label for="_honey">Leave this empty</label>
+      <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off">
+    </div>
+    <!-- STEP 1: Overall Ranking -->
+    <div class="step active" data-step="1">
+      <h2 class="step-title">Rank the Five Directions</h2>
+      <p class="step-description">Tap the dropdown to assign each direction a rank from 1 (your favorite) to 5 (your least favorite). Each rank can only be used once.</p>
+      <div id="rankRows"></div>
+      <div class="field-error" id="rankError">Each rank (1–5) must be used exactly once.</div>
+      <div class="field-group" style="margin-top:20px;">
+        <label class="field-label" for="first_impression">First impression (optional)</label>
+        <span class="field-hint">What stands out after seeing all five directions?</span>
+        <textarea id="first_impression" name="first_impression" maxlength="200" placeholder="e.g., Surprised by the range — Direction 2 felt completely different from Direction 4."></textarea>
+      </div>
+    </div>
+    <!-- STEP 2: Per-Direction Detail -->
+    <div class="step" data-step="2">
+      <h2 class="step-title">Your Thoughts on Each Direction</h2>
+      <p class="step-description">For each direction, select your favorite logo and palette, then share what works and what doesn't. You can skip any direction you haven't reviewed yet.</p>
+      <div id="directionDetailSections"></div>
+    </div>
+    <!-- STEP 3: Color -->
+    <div class="step" data-step="3">
+      <h2 class="step-title">Color Preferences</h2>
+      <p class="step-description">Your color preferences help us refine the palette. There are no wrong answers.</p>
+      <div class="field-group">
+        <label class="field-label">Which colors feel right for SFTA? (select all that apply)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label"><input type="checkbox" name="color_blue" value="blue"> Blue — trust, stability, financial</label>
+          <label class="checkbox-label"><input type="checkbox" name="color_red" value="red"> Red — Swiss identity, energy, confidence</label>
+          <label class="checkbox-label"><input type="checkbox" name="color_green" value="green"> Green — growth, sustainability, innovation</label>
+          <label class="checkbox-label"><input type="checkbox" name="color_black" value="black"> Black / Charcoal — premium, serious, timeless</label>
+          <label class="checkbox-label"><input type="checkbox" name="color_warm" value="warm"> Warm neutrals — approachable, human, crafted</label>
+          <label class="checkbox-label"><input type="checkbox" name="color_cool" value="cool"> Cool neutrals — precise, technical, modern</label>
+          <label class="checkbox-label"><input type="checkbox" name="color_gold" value="gold"> Gold / Brass — premium, Swiss quality</label>
+          <label class="checkbox-label"><input type="checkbox" name="color_vibrant" value="vibrant"> Vibrant / Bold — stand out, energetic, contemporary</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Which colors should we AVOID? (select all that apply)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label"><input type="checkbox" name="avoid_red" value="red"> Red — too aggressive or political</label>
+          <label class="checkbox-label"><input type="checkbox" name="avoid_blue" value="blue"> Blue — too corporate, looks like every bank</label>
+          <label class="checkbox-label"><input type="checkbox" name="avoid_green" value="green"> Green — doesn't feel financial</label>
+          <label class="checkbox-label"><input type="checkbox" name="avoid_dark" value="dark"> Dark / Black — too heavy, cold</label>
+          <label class="checkbox-label"><input type="checkbox" name="avoid_bright" value="bright"> Bright / Neon — doesn't feel serious enough</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Dark mode preference</label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="dark_mode" value="yes"> Yes, I'd like a dark mode option</label>
+          <label class="radio-label"><input type="radio" name="dark_mode" value="no"> No, light mode is sufficient</label>
+          <label class="radio-label"><input type="radio" name="dark_mode" value="not_sure"> Not sure — surprise me</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="color_notes">Anything else about color? (optional)</label>
+        <textarea id="color_notes" name="color_notes" placeholder="e.g., Our current brand uses navy. We'd prefer to move away from it."></textarea>
+      </div>
+    </div>
+    <!-- STEP 4: Typography -->
+    <div class="step" data-step="4">
+      <h2 class="step-title">Typography Preferences</h2>
+      <p class="step-description">Fonts shape how your brand feels. These questions help us understand your typographic taste.</p>
+      <div class="field-group">
+        <label class="field-label">Which typographic style feels right for SFTA?</label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="type_style" value="modern_sans"> Modern sans-serif — clean, precise, contemporary</label>
+          <label class="radio-label"><input type="radio" name="type_style" value="classic_serif"> Classic serif — authoritative, intellectual, editorial</label>
+          <label class="radio-label"><input type="radio" name="type_style" value="humanist"> Humanist — warm, approachable, crafted</label>
+          <label class="radio-label"><input type="radio" name="type_style" value="geometric"> Geometric — sharp, modern, distinctive</label>
+          <label class="radio-label"><input type="radio" name="type_style" value="mono"> Monospace — technical, data-oriented, precise</label>
+          <label class="radio-label"><input type="radio" name="type_style" value="no_preference"> No strong preference — I trust the designer's judgment</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="existing_font">Does SFTA have an existing brand font? (optional)</label>
+        <span class="field-hint">If yes, which one? We'll either incorporate it or recommend alternatives.</span>
+        <input type="text" id="existing_font" name="existing_font" placeholder="e.g., We currently use Arial">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="type_notes">Anything else about typography? (optional)</label>
+        <textarea id="type_notes" name="type_notes" placeholder="e.g., We need fonts that work well in German, French, Italian, and English."></textarea>
+      </div>
+    </div>
+    <!-- STEP 5: Audience -->
+    <div class="step" data-step="5">
+      <h2 class="step-title">Your Audience</h2>
+      <p class="step-description">Who is the SFTA website speaking to? Understanding your audience helps us make design decisions that serve the right people.</p>
+      <div class="field-group">
+        <label class="field-label">Who is the primary audience? (select all that apply)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label"><input type="checkbox" name="audience_startups" value="startups"> FinTech startups and founders</label>
+          <label class="checkbox-label"><input type="checkbox" name="audience_banks" value="banks"> Banks and financial institutions</label>
+          <label class="checkbox-label"><input type="checkbox" name="audience_regulators" value="regulators"> Regulators and policymakers</label>
+          <label class="checkbox-label"><input type="checkbox" name="audience_investors" value="investors"> Investors and venture capital</label>
+          <label class="checkbox-label"><input type="checkbox" name="audience_press" value="press"> International press and media</label>
+          <label class="checkbox-label"><input type="checkbox" name="audience_talent" value="talent"> Talent and potential employees</label>
+          <label class="checkbox-label"><input type="checkbox" name="audience_academia" value="academia"> Academia and researchers</label>
+          <label class="checkbox-label"><input type="checkbox" name="audience_public" value="public"> General public / Swiss citizens</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="key_message">What is the ONE thing you want someone to remember after visiting the SFTA website?</label>
+        <span class="field-hint">One sentence. This is the most important question in this form.</span>
+        <textarea id="key_message" name="key_message" required placeholder="e.g., SFTA is the center of gravity for Swiss FinTech — where the entire ecosystem connects."></textarea>
+        <div class="field-error" data-fs-error="key_message">Please share the one thing you want people to remember.</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">What emotion should the brand communicate? (select up to 3)</label>
+        <div class="checkbox-group" id="brandEmotions">
+          <label class="checkbox-label"><input type="checkbox" name="emotion_trust" value="trust"> Trust — reliable, stable, secure</label>
+          <label class="checkbox-label"><input type="checkbox" name="emotion_innovation" value="innovation"> Innovation — forward-looking, cutting-edge</label>
+          <label class="checkbox-label"><input type="checkbox" name="emotion_authority" value="authority"> Authority — expert, influential, respected</label>
+          <label class="checkbox-label"><input type="checkbox" name="emotion_warmth" value="warmth"> Warmth — welcoming, human, approachable</label>
+          <label class="checkbox-label"><input type="checkbox" name="emotion_precision" value="precision"> Precision — meticulous, exact, Swiss quality</label>
+          <label class="checkbox-label"><input type="checkbox" name="emotion_energy" value="energy"> Energy — dynamic, ambitious, bold</label>
+          <label class="checkbox-label"><input type="checkbox" name="emotion_calm" value="calm"> Calm — understated, confident, timeless</label>
+        </div>
+      </div>
+    </div>
+    <!-- STEP 6: Competitors & References -->
+    <div class="step" data-step="6">
+      <h2 class="step-title">Brand References</h2>
+      <p class="step-description">Tell us about brands whose design you admire — and brands whose design you'd prefer to avoid. They don't have to be in finance.</p>
+      <div class="field-group">
+        <label class="field-label" for="admire_brands">Name 2–3 brands (any industry) whose design you ADMIRE</label>
+        <span class="field-hint">What do you like about them? e.g., "Stripe — clean, confident, makes complexity feel simple."</span>
+        <textarea id="admire_brands" name="admire_brands" rows="3" placeholder="1. &#10;2. &#10;3. "></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="avoid_brands">Name 2–3 brands whose design you want to AVOID resembling</label>
+        <span class="field-hint">What don't you like about them? e.g., "Traditional Swiss banks — feels cold, distant, outdated."</span>
+        <textarea id="avoid_brands" name="avoid_brands" rows="3" placeholder="1. &#10;2. &#10;3. "></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="swiss_fintech_refs">Any Swiss FinTech organizations whose design you like? (optional)</label>
+        <textarea id="swiss_fintech_refs" name="swiss_fintech_refs" rows="2" placeholder="e.g., The SIX Group website feels appropriately serious."></textarea>
+      </div>
+    </div>
+    <!-- STEP 7: Final -->
+    <div class="step" data-step="7">
+      <h2 class="step-title">Final Thoughts</h2>
+      <p class="step-description">Almost done. Share anything that didn't fit in the earlier steps.</p>
+      <div class="field-group">
+        <label class="field-label" for="open_feedback">What question should we have asked but didn't?</label>
+        <textarea id="open_feedback" name="open_feedback" rows="3" placeholder="Your answer... and the answer to your own question, if you have one."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="additional_thoughts">Any other thoughts, concerns, or ideas? (optional)</label>
+        <textarea id="additional_thoughts" name="additional_thoughts" rows="3" placeholder="Anything at all."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">How confident are you in your preferred direction?</label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="confidence" value="5"> 5 — Very confident. This is the one.</label>
+          <label class="radio-label"><input type="radio" name="confidence" value="4"> 4 — Quite confident. Leaning strongly.</label>
+          <label class="radio-label"><input type="radio" name="confidence" value="3"> 3 — Moderately confident. Could be persuaded.</label>
+          <label class="radio-label"><input type="radio" name="confidence" value="2"> 2 — Unsure. Need to discuss with the board.</label>
+          <label class="radio-label"><input type="radio" name="confidence" value="1"> 1 — Not confident. None feel quite right yet.</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="checkbox-label" style="border:none; padding:0; min-height:auto;">
+          <input type="checkbox" name="request_call" value="yes">
+          <span>I'd like to schedule a call to discuss my feedback</span>
+        </label>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">Back</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn" data-fs-submit-btn>Submit Feedback</button>
+      </div>
+      <div data-fs-error style="margin-top:12px; font-size:14px; color:var(--fs-error);"></div>
+    </div>
+    <!-- Navigation (steps 1-6) -->
+    <div class="btn-row" id="navButtons">
+      <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevStep()">Back</button>
+      <button type="button" class="btn btn-save" id="saveBtn" onclick="saveDraft()">Save &amp; continue later</button>
+      <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">Continue</button>
+    </div>
+    <!-- Success state (managed by Formspree Ajax via data-fs-success) -->
+    <div data-fs-success style="display:none;">
+      <div class="success-state">
+        <h2>Thank you.</h2>
+        <p>Your feedback has been received. We'll review it carefully and contact you within 48 hours to discuss next steps.</p>
+        <p style="font-size:14px; color:var(--fs-text-secondary);">A copy of your responses has been emailed to you for your records.</p>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  var DIRECTIONS = [
+    { slug: 'swiss-modernist',     letter: 'A', name: 'Swiss Modernist',         zone: 'Z1', tagline: 'Clarity is the highest form of beauty.' },
+    { slug: 'alpine-craft',        letter: 'B', name: 'Alpine Craft',            zone: 'Z2', tagline: 'Swiss identity through the warmth of material culture.' },
+    { slug: 'neo-modernist-swiss', letter: 'C', name: 'Neo-Modernist Swiss',     zone: 'Z3', tagline: 'Swiss design tradition pushed forward with color and energy.' },
+    { slug: 'data-craft',          letter: 'D', name: 'Data Craft',              zone: 'Z4', tagline: 'Data precision meets material warmth.' },
+    { slug: 'digital-infra',       letter: 'E', name: 'Digital Infrastructure',  zone: 'Z5', tagline: 'Clean, reliable, systematic — the platform for Swiss FinTech.' }
+  ];
+  var currentStep = 1;
+  var TOTAL_STEPS = 7;
+  var STORAGE_KEY = 'sfta-feedback-draft';
+
+  document.addEventListener('DOMContentLoaded', function() {
+    buildRankRows();
+    buildDirectionSections();
+    checkForDraft();
+    updateNavigation();
+    updateProgress();
+  });
+
+  function buildRankRows() {
+    var html = '';
+    DIRECTIONS.forEach(function(dir) {
+      html += '<div class="rank-row">' +
+        '<div class="rank-number" id="rankNum' + dir.letter + '">' + dir.letter + '</div>' +
+        '<div class="rank-label">' + dir.name + ' <span style="font-size:12px;color:var(--fs-text-secondary);">(' + dir.zone + ')</span></div>' +
+        '<select name="rank_' + dir.slug + '" id="rank' + dir.letter + '" onchange="updateRankVisuals()">' +
+          '<option value="">Rank</option>' +
+          '<option value="1">1</option><option value="2">2</option><option value="3">3</option>' +
+          '<option value="4">4</option><option value="5">5</option>' +
+        '</select></div>';
+    });
+    document.getElementById('rankRows').innerHTML = html;
+  }
+
+  function updateRankVisuals() {
+    var used = {};
+    DIRECTIONS.forEach(function(dir) {
+      var sel = document.getElementById('rank' + dir.letter);
+      var numEl = document.getElementById('rankNum' + dir.letter);
+      if (sel && sel.value) {
+        used[sel.value] = (used[sel.value] || 0) + 1;
+        numEl.textContent = sel.value;
+        numEl.classList.add('assigned');
+      } else {
+        numEl.textContent = dir.letter;
+        numEl.classList.remove('assigned');
+      }
+    });
+    DIRECTIONS.forEach(function(dir) {
+      var sel = document.getElementById('rank' + dir.letter);
+      var numEl = document.getElementById('rankNum' + dir.letter);
+      if (sel && sel.value && used[sel.value] > 1) {
+        numEl.style.background = 'var(--fs-error)';
+      }
+    });
+  }
+
+  function buildDirectionSections() {
+    var html = '';
+    DIRECTIONS.forEach(function(dir) {
+      html += '<div class="direction-subsection">' +
+        '<h3>' + dir.name + ' <span style="font-size:13px;color:var(--fs-text-secondary);font-weight:400;">(' + dir.zone + ')</span></h3>' +
+        '<p class="dir-tagline">' + dir.tagline + '</p>' +
+        '<div class="field-group"><label class="field-label">Favorite logo</label>' +
+          '<div class="logo-grid" id="logos_' + dir.slug + '">' +
+            [1,2,3,4,5].map(function(n) { return '<div class="logo-option" onclick="selectLogo(this,\'' + dir.slug + '\',' + n + ')" data-logo="' + n + '">Logo ' + n + '</div>'; }).join('') +
+          '</div><input type="hidden" name="fav_logo_' + dir.slug + '" id="favLogo_' + dir.slug + '"></div>' +
+        '<div class="field-group"><label class="field-label">Favorite palette</label>' +
+          '<div class="swatch-grid" id="swatches_' + dir.slug + '">' +
+            [1,2,3,4,5].map(function(n) { return '<div class="swatch" style="background:var(--fs-border);" onclick="selectSwatch(this,\'' + dir.slug + '\',' + n + ')" data-swatch="' + n + '"></div>'; }).join('') +
+          '</div><input type="hidden" name="fav_palette_' + dir.slug + '" id="favPalette_' + dir.slug + '"></div>' +
+        '<div class="field-group"><label class="field-label" for="works_' + dir.slug + '">What works?</label>' +
+          '<textarea id="works_' + dir.slug + '" name="works_' + dir.slug + '" rows="2" placeholder="What do you like about this direction?"></textarea></div>' +
+        '<div class="field-group"><label class="field-label" for="doesnt_work_' + dir.slug + '">What doesn\'t work?</label>' +
+          '<textarea id="doesnt_work_' + dir.slug + '" name="doesnt_work_' + dir.slug + '" rows="2" placeholder="What concerns you or doesn\'t feel right?"></textarea></div>' +
+      '</div>';
+    });
+    document.getElementById('directionDetailSections').innerHTML = html;
+  }
+
+  function selectLogo(el, slug, n) {
+    var all = el.parentElement.querySelectorAll('.logo-option');
+    all.forEach(function(o) { o.classList.remove('selected'); });
+    el.classList.add('selected');
+    document.getElementById('favLogo_' + slug).value = n;
+  }
+
+  function selectSwatch(el, slug, n) {
+    var all = el.parentElement.querySelectorAll('.swatch');
+    all.forEach(function(o) { o.classList.remove('selected'); });
+    el.classList.add('selected');
+    document.getElementById('favPalette_' + slug).value = n;
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.step').forEach(function(s) { s.classList.remove('active'); });
+    var stepEl = document.querySelector('.step[data-step="' + n + '"]');
+    if (stepEl) stepEl.classList.add('active');
+    currentStep = n;
+    updateNavigation();
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextStep() {
+    if (currentStep === 1) {
+      var ranks = DIRECTIONS.map(function(d) { return document.getElementById('rank' + d.letter).value; }).filter(Boolean);
+      var unique = new Set(ranks);
+      if (ranks.length < 5 || unique.size < 5) {
+        document.getElementById('rankError').classList.add('visible');
+        return;
+      }
+      document.getElementById('rankError').classList.remove('visible');
+    }
+    if (currentStep === 5) {
+      var msgEl = document.getElementById('key_message');
+      if (!msgEl.value.trim()) { msgEl.focus(); return; }
+    }
+    if (currentStep < TOTAL_STEPS) { saveDraft(); showStep(currentStep + 1); }
+  }
+
+  function prevStep() { if (currentStep > 1) showStep(currentStep - 1); }
+
+  function updateNavigation() {
+    var navBtns = document.getElementById('navButtons');
+    var prevBtn = document.getElementById('prevBtn');
+    if (currentStep === 1 && prevBtn) prevBtn.style.visibility = 'hidden';
+    else if (prevBtn) prevBtn.style.visibility = 'visible';
+    if (currentStep === TOTAL_STEPS) navBtns.style.display = 'none';
+    else navBtns.style.display = 'flex';
+  }
+
+  function updateProgress() {
+    document.getElementById('currentStepNum').textContent = currentStep;
+    var stepNames = ['Overall','Per Direction','Color','Typography','Audience','References','Final'];
+    document.getElementById('stepName').textContent = stepNames[currentStep - 1];
+    document.querySelectorAll('.progress-step').forEach(function(el) {
+      var s = parseInt(el.dataset.step);
+      el.classList.remove('active','completed');
+      if (s < currentStep) el.classList.add('completed');
+      if (s === currentStep) el.classList.add('active');
+    });
+  }
+
+  function saveDraft() {
+    var formData = {};
+    var inputs = document.querySelectorAll('#feedbackForm input, #feedbackForm textarea, #feedbackForm select');
+    inputs.forEach(function(el) {
+      if (el.name && !el.name.startsWith('_')) {
+        if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) formData[el.name] = el.value; }
+        else { formData[el.name] = el.value; }
+      }
+    });
+    formData._draft_step = currentStep;
+    formData._draft_date = new Date().toISOString();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+  }
+
+  function checkForDraft() {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        var data = JSON.parse(raw);
+        document.getElementById('draftDate').textContent = new Date(data._draft_date).toLocaleDateString() + ' at ' + new Date(data._draft_date).toLocaleTimeString();
+        document.getElementById('draftBanner').classList.add('visible');
+      } catch(e) {}
+    }
+  }
+
+  function restoreDraft() {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      var data = JSON.parse(raw);
+      Object.keys(data).forEach(function(key) {
+        if (key.startsWith('_')) return;
+        var el = document.querySelector('[name="' + key + '"]');
+        if (el) {
+          if (el.type === 'checkbox' || el.type === 'radio') { el.checked = (el.value === data[key]); }
+          else { el.value = data[key]; }
+        }
+      });
+      showStep(data._draft_step || 1);
+      updateRankVisuals();
+      document.getElementById('draftBanner').classList.remove('visible');
+    } catch(e) {}
+  }
+
+  function clearDraft() { localStorage.removeItem(STORAGE_KEY); document.getElementById('draftBanner').classList.remove('visible'); }
+
+  // Formspree Ajax — deferred init via CDN
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 240 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Deconstructed Swiss cross: four arms with 3px gap. Modular, architectural. -->
+  <g transform="translate(2,1)">
+    <rect x="8" y="0" width="6" height="8" fill="currentColor"/>
+    <rect x="0" y="8" width="6" height="6" fill="currentColor"/>
+    <rect x="16" y="8" width="6" height="6" fill="currentColor"/>
+    <rect x="8" y="14" width="6" height="8" fill="currentColor"/>
+  </g>
+  <text x="33" y="17" font-family="Inter,system-ui,sans-serif" font-weight="500" font-size="12" fill="currentColor" letter-spacing=".01em">Swiss FinTech Association</text>
+</svg>

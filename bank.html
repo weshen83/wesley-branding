@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Territory Bank | SFTA Rebranding</title>
+<meta name="description" content="All 23 researched direction candidates across 5 zones.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/styles/portal.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SFTA <span>Rebranding Exploration</span></a>
+      <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links">
+        <a href="/" class="">Home</a>
+          <a href="/how-we-work.html" class="">How We Work</a>
+          <a href="/research/" class="">Research</a>
+          <a href="/directions/" class="">Directions</a>
+          <a href="/compare.html" class="">Compare</a>
+          <a href="/bank.html" class="active">Bank</a>
+      </div>
+      <a href="/feedback.html" class="nav-cta" style="display:none">Give Feedback</a>
+    </div>
+  </nav>
+  <section class="page-hero"><div class="container">
+    <h1>Territory Bank</h1>
+    <p>We didn't make 5 things and hope. We researched 25+ candidates across 5 strategic zones. 5 were selected for prototyping. The rest are preserved here — demonstrating the depth of territory we explored.</p>
+  </div></section>
+  <div class="container">
+    <div class="bank-filters">
+      <select id="zoneFilter" onchange="filterBank()"><option value="">All Zones</option><option value="Z1">Zone 1: Swiss + Financial</option><option value="Z2">Zone 2: Swiss + Cultural</option><option value="Z3">Zone 3: Center</option><option value="Z4">Zone 4: Financial + Tech</option><option value="Z5">Zone 5: Technology</option></select>
+      <select id="statusFilter" onchange="filterBank()"><option value="">All Status</option><option value="Selected">Selected</option><option value="BANKED">Banked</option><option value="Candidate">Candidate</option></select>
+    </div>
+    <div class="compare-table">
+      <table id="bankTable">
+        <thead><tr><th>Candidate</th><th>Zone</th><th>Triangle (SQ/FC/TR)</th><th>Distinct.</th><th>Risk</th><th>Status</th></tr></thead>
+        <tbody>    <tr style=""><td><strong>Swiss Modernist</strong></td><td><span class="zone-badge z1">Z1</span></td><td>9/8/2</td><td>6/10</td><td>2/5</td><td>BANKED</td></tr>
+    <tr style=""><td><strong>Editorial Authority</strong></td><td><span class="zone-badge z1">Z1</span></td><td>7/9/3</td><td>8/10</td><td>2/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>The Vault</strong></td><td><span class="zone-badge z1">Z1</span></td><td>8/10/1</td><td>7/10</td><td>3/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>The Ledger</strong></td><td><span class="zone-badge z1">Z1</span></td><td>8/8/3</td><td>9/10</td><td>3/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>Swiss Grid 2.0</strong></td><td><span class="zone-badge z1">Z1</span></td><td>7/2/9</td><td>9/10</td><td>3/5</td><td>Candidate</td></tr>
+    <tr style="background:#fafaf5;"><td><strong>Alpine Craft</strong></td><td><span class="zone-badge z2">Z2</span></td><td>10/4/1</td><td>9/10</td><td>3/5</td><td>Selected</td></tr>
+    <tr style=""><td><strong>Swiss Railway</strong></td><td><span class="zone-badge z2">Z2</span></td><td>10/5/2</td><td>8/10</td><td>3/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>The Archive</strong></td><td><span class="zone-badge z2">Z2</span></td><td>9/4/1</td><td>9/10</td><td>3/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>Material Swiss</strong></td><td><span class="zone-badge z2">Z2</span></td><td>10/3/2</td><td>8/10</td><td>3/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>Swiss Type</strong></td><td><span class="zone-badge z2">Z2</span></td><td>9/3/3</td><td>9/10</td><td>4/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>The Honest Grid</strong></td><td><span class="zone-badge z3">Z3</span></td><td>7/5/5</td><td>7/10</td><td>2/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>The Reading Room</strong></td><td><span class="zone-badge z3">Z3</span></td><td>5/6/5</td><td>7/10</td><td>2/5</td><td>Candidate</td></tr>
+    <tr style="background:#fafaf5;"><td><strong>Neo-Modernist Swiss</strong></td><td><span class="zone-badge z3">Z3</span></td><td>7/4/6</td><td>8/10</td><td>3/5</td><td>Selected</td></tr>
+    <tr style=""><td><strong>Paper & Ink</strong></td><td><span class="zone-badge z3">Z3</span></td><td>6/6/4</td><td>9/10</td><td>2/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>Swiss Dashboard</strong></td><td><span class="zone-badge z4">Z4</span></td><td>6/7/8</td><td>10/10</td><td>4/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>Data Ledger</strong></td><td><span class="zone-badge z4">Z4</span></td><td>4/7/9</td><td>10/10</td><td>4/5</td><td>Candidate</td></tr>
+    <tr style="background:#fafaf5;"><td><strong>Data Craft</strong></td><td><span class="zone-badge z4">Z4</span></td><td>8/5/7</td><td>9/10</td><td>3/5</td><td>Selected</td></tr>
+    <tr style=""><td><strong>Swiss OS</strong></td><td><span class="zone-badge z4">Z4</span></td><td>7/5/9</td><td>9/10</td><td>3/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>Technical Drawing</strong></td><td><span class="zone-badge z4">Z4</span></td><td>9/6/6</td><td>9/10</td><td>3/5</td><td>Candidate</td></tr>
+    <tr style="background:#fafaf5;"><td><strong>Digital Infrastructure</strong></td><td><span class="zone-badge z5">Z5</span></td><td>4/3/10</td><td>10/10</td><td>4/5</td><td>Selected</td></tr>
+    <tr style=""><td><strong>Motion Narrative</strong></td><td><span class="zone-badge z5">Z5</span></td><td>3/2/10</td><td>9/10</td><td>4/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>Network Topology</strong></td><td><span class="zone-badge z5">Z5</span></td><td>5/4/10</td><td>9/10</td><td>3/5</td><td>Candidate</td></tr>
+    <tr style=""><td><strong>Crypto Valley / Swiss Web3</strong></td><td><span class="zone-badge z5">Z5</span></td><td>6/3/8</td><td>9/10</td><td>4/5</td><td>Candidate</td></tr>
+</tbody>
+      </table>
+    </div>
+    <div class="research-content" style="max-width:720px;margin:40px auto;">
+      <h3>Why These 5 Were Selected</h3>
+      <p>The selection algorithm scores each candidate on two dimensions: Quality (how strong is this direction?) and Diversity Contribution (how much new territory does this add?). The final score is Quality × 0.6 + Diversity × 0.4. This explicitly rewards covering new ground — a strong 8/10 direction that's highly diverse beats a 9/10 direction that's similar to existing picks.</p>
+      <p>The 5 selected directions were the highest-scoring candidates in their respective zones. If client feedback indicates none of the 5 resonate, the bank has 18 more candidates to explore.</p>
+    </div>
+  </div>
+  <script>
+    function filterBank() {
+      var zone = document.getElementById('zoneFilter').value;
+      var status = document.getElementById('statusFilter').value;
+      document.querySelectorAll('#bankTable tbody tr').forEach(function(row) {
+        var cells = row.querySelectorAll('td');
+        var rowZone = cells[1].textContent.trim();
+        var rowStatus = cells[5].textContent.trim();
+        var show = true;
+        if (zone && rowZone !== zone) show = false;
+        if (status && rowStatus !== status) show = false;
+        row.style.display = show ? '' : 'none';
+      });
+    }
+  </script>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>SFTA Rebranding Exploration &middot; Confidential</div>
+      <div>Built by <a href="https://hire-gtm-experts.com">GTM Experts</a></div>
+    </div>
+  </footer>
+</body>
+</html>
